@@ -2,43 +2,73 @@
 <title>A42 日常貼紙製作</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
-body{font-family:-apple-system,"PingFang TC",sans-serif;background:#f5f3ef;color:#2c2820;margin:0;padding:32px 20px;text-align:center;max-width:980px;margin-inline:auto}ul{display:inline-block;text-align:left} .card{text-align:center} input,textarea{text-align:center}
-h1{font-size:42px;letter-spacing:.02em;margin:10px 0}h2{font-size:26px}h3{color:#7a8b6f} .card{background:#fff;border:1px solid #ddd6c9;border-radius:16px;padding:18px;margin:14px 0}
-input,textarea,select{font-size:18px;padding:10px;border:1px solid #bbb;border-radius:10px} textarea{width:100%;box-sizing:border-box}
-button{font-size:17px;padding:11px 18px;border-radius:12px;border:2px solid #2c2820;background:#2c2820;color:#fff;cursor:pointer;margin:4px}
-button.ghost{background:#fff;color:#2c2820}.chip{background:#eef0e8;color:#2c2820;border-color:#c9cfc0}
-.emoji{font-size:26px;background:#3a352c;color:#fff;border-color:#3a352c;padding:8px 10px;line-height:0}.emoji svg{width:32px;height:32px;stroke:#fff;color:#fff}
-#preview{display:flex;flex-wrap:wrap;gap:10px}#preview img{width:40mm;height:30mm;border:1px dashed #bbb;background:#fff}
-.pattern{background:#fff;border-color:#c9cfc0;padding:6px}.pattern img{width:72px;height:54px;display:block}.pattern.sel{outline:4px solid #2c2820}.emoji.sel{outline:4px solid #c0392b}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-*{text-align:center!important}.row{justify-content:center!important}ul{list-style:none;padding:0}li{text-align:center!important}</style></head><body>
-<h1>🏷️ A42 日常貼紙製作（40×30mm）</h1>
-<p>Chrome 列印目的地選 <b>A42</b>、紙張 40×30、邊界無、縮放 100%。</p><p>驅動／App 安裝：<a href="https://a42.labelife.cc/" target="_blank">官方下載頁</a></p><ul>
-<li><b>iOS</b>：App Store 搜尋 Labelife，下載後藍牙連接 A42</li>
-<li><b>Android</b>：Google Play 搜尋 Labelife，下載後藍牙連接 A42</li>
-<li><b>Windows</b>：<a href="https://a42.labelife.cc/" target="_blank">官方頁下載 Windows 驅動</a>，USB 連接安裝</li>
-<li><b>Mac</b>：<a href="https://oss.qu-in.ltd/Labelife/QY_Printer_Driver_Mac.zip">Mac 驅動直連下載</a>，USB 連接安裝</li></ul>
+:root{--bg:#f5f3ef;--ink:#2c2820;--muted:#6f6a5e;--line:#ddd6c9;--accent:#7a8b6f;--sel:#d43d1a}
+*{box-sizing:border-box}body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:0 18px 110px;max-width:980px;margin-inline:auto;text-align:left}
+header{position:sticky;top:0;background:var(--bg);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(24px,5vw,36px);margin:0;letter-spacing:.02em}h1 small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:4px}
+.countbox{border:3px solid var(--ink);border-radius:12px;padding:6px 14px;text-align:center;background:#fff;min-width:92px}
+.countbox b{font-size:30px;line-height:1}.countbox span{display:block;font-size:12px;color:var(--muted)}
+section{padding:20px 0;border-bottom:1px solid var(--line)}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;color:var(--accent);margin:16px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{font-size:14px;color:var(--muted)}input,textarea{font-size:18px;padding:11px;border:1px solid #bbb3a4;border-radius:10px;background:#fff;color:var(--ink)}
+#text{flex:1;min-width:200px}#qty{width:84px}textarea{width:100%}
+button{font-size:16px;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}button.small{padding:5px 12px;font-size:14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.scrollrow{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}
+.pattern,.emoji{flex:0 0 auto;background:#fff;border:1px solid #c9cfc0;padding:6px;line-height:0}
+.pattern img{width:72px;height:54px;display:block}.emoji{background:#3a352c;border-color:#3a352c;padding:10px}
+.emoji svg{width:32px;height:32px;stroke:#fff;color:#fff}
+.pattern.sel,.emoji.sel{outline:4px solid var(--sel);outline-offset:1px}
+.chip{background:#eef0e8;color:var(--ink);border-color:#c9cfc0;margin:0 6px 8px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+#preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#preview img{width:40mm;height:30mm;max-width:44vw;height:auto;aspect-ratio:4/3;border:1px dashed #bbb;background:#fff}
+details{padding:16px 0;border-bottom:1px solid var(--line)}summary{font-size:18px;font-weight:700;cursor:pointer;padding:4px 0}
+details p,details li{color:var(--muted);line-height:1.7}
+.actionbar{position:fixed;left:0;right:0;bottom:0;background:rgba(245,243,239,.96);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:6}
+.actionbar .inner{width:100%;max-width:944px;display:flex;gap:10px;align-items:center}
+.actionbar button{flex:1;padding:14px;font-size:18px}.actionbar .print{background:var(--sel);border-color:var(--sel)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><h1>A42 日常貼紙<small>40×30mm・打字 → 選圖 → 加入 → 列印</small></h1>
+<div class="countbox"><b id="count">0</b><span>待印張數</span></div></header>
 
-<div class="card"><h2>1. 臨時自訂文字</h2>
-<div class="row"><input id="text" placeholder="貼紙文字，如：雞胸肉 12/28" size="28">
-<label>數量 <input id="qty" type="number" value="1" min="1" max="200" style="width:80px"></label>
-<button onclick="addCustom()">加入</button></div>
-<h3>日常圖案（16 張，點選後加文字一起印）</h3><div id="patterns"></div><h3>高畫質圖案（Lucide SVG）</h3><div id="icons"></div><div>最近使用：<span id="recent"></span></div><label><input type="checkbox" id="binarize" checked onchange="render()"> 黑白二值化預覽</label></div>
+<section aria-label="臨時自訂">
+<div class="row"><label style="flex:1;min-width:200px">貼紙文字<br><input id="text" placeholder="如：雞胸肉 12/28" style="width:100%"></label>
+<label>數量<br><input id="qty" type="number" value="1" min="1" max="200"></label></div>
+<h3>日常圖案 16 張（點選後加文字一起印）</h3><div id="patterns" class="scrollrow"></div>
+<h3>高畫質圖案（Lucide）</h3><div id="icons" class="scrollrow"></div>
+<div>最近使用：<span id="recent"></span></div>
+<p><label><input type="checkbox" id="binarize" checked onchange="render()"> 黑白二值化預覽</label></p>
+</section>
 
-<div class="card"><h2>2. 日常常用貼紙（點一下加入）</h2><div id="common"></div></div>
+<section><h2>常用貼紙（點一下加入）</h2><div id="common"></div></section>
 
-<div class="card"><h2>3. Excel／大量文字匯入</h2>
+<section><h2>待印清單・共 <span id="count2">0</span> 張</h2>
+<p id="empty" style="color:var(--muted)">尚未加入，先在上方打字或點常用貼紙。</p>
+<div id="list"></div><div id="preview"></div>
+<p><button class="ghost" onclick="items=[];render()">清除全部</button></p></section>
+
+<details><summary>Excel／大量文字匯入</summary>
 <p>Excel 前四欄為貼紙四行、第五欄數量；或下方每張四行，空一行分隔下一張。</p>
-<p><a href="a42-stickers-template.xlsx" download>⬇️ 下載 Excel 範例空白檔</a></p><input type="file" id="file" accept=".xlsx,.xls,.csv">
+<p><a href="a42-stickers-template.xlsx" download>下載 Excel 範例空白檔</a></p>
+<p><input type="file" id="file" accept=".xlsx,.xls,.csv"></p>
 <textarea id="bulk" rows="6" placeholder="雞胸肉&#9;4&#10;火鍋肉片,2&#10;絞肉"></textarea>
-<button onclick="addBulk()">匯入文字</button></div>
+<p><button onclick="addBulk()">匯入文字</button></p></details>
 
-<div class="card"><h2>待印清單 <span id="count"></span></h2>
-<div id="list"></div>
-<button onclick="printAll()">🖨️ 直接列印至 A42</button>
-<button class="ghost" onclick="items=[];render()">清除</button>
-<h3>預覽</h3><div id="preview"></div></div>
+<details><summary>驅動安裝與列印設定</summary>
+<p>Chrome 列印目的地選 <b>A42</b>、紙張 40×30、邊界無、縮放 100%。</p>
+<p>驅動／App 安裝：<a href="https://a42.labelife.cc/" target="_blank" rel="noopener">官方下載頁</a></p>
+<ul>
+<li><b>iOS</b>：App Store 搜尋 Labelife，藍牙連接 A42</li>
+<li><b>Android</b>：Google Play 搜尋 Labelife，藍牙連接 A42</li>
+<li><b>Windows</b>：<a href="https://a42.labelife.cc/" target="_blank" rel="noopener">官方頁下載 Windows 驅動</a>，USB 連接安裝</li>
+<li><b>Mac</b>：<a href="https://oss.qu-in.ltd/Labelife/QY_Printer_Driver_Mac.zip">Mac 驅動直連下載</a>，USB 連接安裝</li></ul></details>
 
+<div class="actionbar"><div class="inner">
+<button onclick="addCustom()">＋ 加入</button>
+<button class="print" onclick="printAll()">列印至 A42</button>
+</div></div>
 <script>
 let items=[];let selectedIcon=''; // {text,qty}
 const common=['雞胸肉','火鍋肉片','絞肉','豬肉','牛肉','魚','蝦','雞蛋','牛奶','起司','蔬菜','水果','白飯','麵條','湯','醬料','冷凍','冷藏','已開封','待吃','便當','早餐','午餐','晚餐','藥','充電線','鑰匙','文件','待處理','已完成','小心輕放','易碎','勿壓','姓名','日期','保存期限'];
@@ -69,13 +99,13 @@ function makePng(text,icon){
  return c.toDataURL('image/png');
 }
 function render(){
- document.getElementById('count').textContent='共 '+items.reduce((s,i)=>s+i.qty,0)+' 張';
- document.getElementById('list').innerHTML=items.map((i,idx)=>`<div>${i.text} × ${i.qty} <button class="ghost" onclick="items.splice(${idx},1);render()">刪</button></div>`).join('');
+ let total=items.reduce((s,i)=>s+i.qty,0);document.getElementById('count').textContent=total;document.getElementById('count2').textContent=total;document.getElementById('empty').style.display=total?'none':'block';
+ document.getElementById('list').innerHTML=items.map((i,idx)=>`<div class="item"><span>${i.text.replace(/\n/g,'／')} <b>× ${i.qty}</b></span><button class="ghost small" onclick="items.splice(${idx},1);render()">刪</button></div>`).join('');
  document.getElementById('preview').innerHTML=items.flatMap(i=>Array(i.qty).fill(`<img src="${makePng(i.text,i.icon)}">`)).join('');
 }
 function printAll(){
  let imgs=items.flatMap(i=>Array(i.qty).fill(`<div class="p"><img src="${makePng(i.text,i.icon)}"></div>`)).join('');
- let w=window.open('','_blank');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><style>@page{size:40mm 30mm;margin:0}html,body{margin:0;padding:0}.p{width:40mm;height:30mm;page-break-after:always;overflow:hidden}.p:last-child{page-break-after:auto}img{width:40mm;height:30mm;display:block}*{text-align:center!important}.row{justify-content:center!important}ul{list-style:none;padding:0}li{text-align:center!important}</style></head><body>${imgs}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close();
+ let w=window.open('','_blank');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><style>@page{size:40mm 30mm;margin:0}html,body{margin:0;padding:0}.p{width:40mm;height:30mm;page-break-after:always;overflow:hidden}.p:last-child{page-break-after:auto}img{width:40mm;height:30mm;display:block}</style></head><body>${imgs}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close();
 }
 document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')addCustom()});
 let rec=JSON.parse(localStorage.a42_recent||'[]');document.getElementById('recent').innerHTML=rec.map(r=>`<button class="chip" onclick="add('${r.text.replace(/'/g,"")}',${r.qty})">${r.text}</button>`).join('');
