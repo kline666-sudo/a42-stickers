@@ -24,7 +24,7 @@ button.ghost{background:#fff;color:#2c2820}.chip{background:#eef0e8;color:#2c282
 
 <div class="card"><h2>3. Excel／大量文字匯入</h2>
 <p>Excel 前四欄為貼紙四行、第五欄數量；或下方每張四行，空一行分隔下一張。</p>
-<input type="file" id="file" accept=".xlsx,.xls,.csv">
+<p><a href="a42-stickers-template.xlsx" download>⬇️ 下載 Excel 範例空白檔</a></p><input type="file" id="file" accept=".xlsx,.xls,.csv">
 <textarea id="bulk" rows="6" placeholder="雞胸肉&#9;4&#10;火鍋肉片,2&#10;絞肉"></textarea>
 <button onclick="addBulk()">匯入文字</button></div>
 
@@ -43,7 +43,7 @@ common.forEach(t=>{let b=document.createElement('button');b.className='chip';b.t
 function add(text,qty){text=String(text||'').trim();if(!text)return;items.push({text,qty:Math.max(1,parseInt(qty)||1),icon:selectedIcon});let r=JSON.parse(localStorage.a42_recent||'[]');r=[{text,qty:items.at(-1).qty},...r.filter(x=>x.text!==text)].slice(0,5);localStorage.a42_recent=JSON.stringify(r);render()}
 function addCustom(){add(document.getElementById('text').value,document.getElementById('qty').value)}
 function addBulk(){document.getElementById('bulk').value.split(/\n\s*\n/).forEach(block=>{let lines=block.trim().split(/\n/).slice(0,4);add(lines.join('\n'),1)})}
-document.getElementById('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let wb=XLSX.read(await f.arrayBuffer());let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});rows.forEach(r=>add(r.slice(0,4).filter(Boolean).join('\n'),r[4]))};
+document.getElementById('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let wb=XLSX.read(await f.arrayBuffer());let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});rows.filter(r=>r[0]!=='第一行').forEach(r=>add(r.slice(0,4).filter(Boolean).join('\n'),r[4]))};
 const iconCache={};
 function preloadIcons(){iconNames.forEach(n=>{let svg=document.querySelector(`[data-lucide="${n}"]`)?.outerHTML;if(svg){let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('currentColor','#000'));iconCache[n]=img}})}
 function makePng(text,icon){
