@@ -18,7 +18,7 @@ button.ghost{background:#fff;color:#2c2820}.chip{background:#eef0e8;color:#2c282
 <div class="row"><input id="text" placeholder="貼紙文字，如：雞胸肉 12/28" size="28">
 <label>數量 <input id="qty" type="number" value="1" min="1" max="200" style="width:80px"></label>
 <button onclick="addCustom()">加入</button></div>
-<div id="emojis"></div><h3>高畫質圖案（Lucide SVG）</h3><div id="icons"></div><div>最近使用：<span id="recent"></span></div><label><input type="checkbox" id="binarize" checked onchange="render()"> 黑白二值化預覽</label></div>
+<h3>高畫質圖案（Lucide SVG）</h3><div id="icons"></div><div>最近使用：<span id="recent"></span></div><label><input type="checkbox" id="binarize" checked onchange="render()"> 黑白二值化預覽</label></div>
 
 <div class="card"><h2>2. 日常常用貼紙（點一下加入）</h2><div id="common"></div></div>
 
@@ -37,11 +37,9 @@ button.ghost{background:#fff;color:#2c2820}.chip{background:#eef0e8;color:#2c282
 <script>
 let items=[];let selectedIcon=''; // {text,qty}
 const common=['雞胸肉','火鍋肉片','絞肉','豬肉','牛肉','魚','蝦','雞蛋','牛奶','起司','蔬菜','水果','白飯','麵條','湯','醬料','冷凍','冷藏','已開封','待吃','便當','早餐','午餐','晚餐','藥','充電線','鑰匙','文件','待處理','已完成','小心輕放','易碎','勿壓','姓名','日期','保存期限'];
-const emojis=['🐔','🥩','🍲','🐷','🐮','🐟','🦐','🥚','🥛','🧀','🥦','🍎','🍚','🍜','🍲','🧂','❄️','🧊','📦','🍱','☀️','🌙','💊','🔌','🔑','📄','⏰','✅','⚠️','💥','❤️','⭐','🌸','🐶','🐱','🎁','🏠','✏️','📌','🔥'];
 const iconNames=['apple','beef','fish','egg','milk','carrot','snowflake','thermometer-snowflake','package','pill','key','file-text','clock','check','triangle-alert','heart','star','house','gift','flame','coffee','utensils','shopping-basket','refrigerator'];
 iconNames.forEach(n=>{let b=document.createElement('button');b.className='emoji';b.title=n;b.innerHTML=`<i data-lucide="${n}"></i>`;b.onclick=()=>{selectedIcon=n;document.getElementById('text').focus()};document.getElementById('icons').append(b)});
 common.forEach(t=>{let b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>add(t,1);document.getElementById('common').append(b)});
-emojis.forEach(e=>{let b=document.createElement('button');b.className='emoji';b.textContent=e;b.onclick=()=>{document.getElementById('text').value=e+' '+document.getElementById('text').value};document.getElementById('emojis').append(b)});
 function add(text,qty){text=String(text||'').trim();if(!text)return;items.push({text,qty:Math.max(1,parseInt(qty)||1),icon:selectedIcon});let r=JSON.parse(localStorage.a42_recent||'[]');r=[{text,qty:items.at(-1).qty},...r.filter(x=>x.text!==text)].slice(0,5);localStorage.a42_recent=JSON.stringify(r);render()}
 function addCustom(){add(document.getElementById('text').value,document.getElementById('qty').value)}
 function addBulk(){document.getElementById('bulk').value.split(/\n/).forEach(l=>{let p=l.split(/[\t,，]/);add(p[0],p[1])})}
