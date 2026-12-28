@@ -11,7 +11,7 @@ button.ghost{background:#fff;color:#2c2820}.chip{background:#eef0e8;color:#2c282
 #preview{display:flex;flex-wrap:wrap;gap:10px}#preview img{width:40mm;height:30mm;border:1px dashed #bbb;background:#fff}
 .pattern{background:#fff;border-color:#c9cfc0;padding:6px}.pattern img{width:72px;height:54px;display:block}.pattern.sel{outline:4px solid #2c2820}.emoji.sel{outline:4px solid #c0392b}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-</style></head><body>
+*{text-align:center!important}.row{justify-content:center!important}ul{list-style:none;padding:0}li{text-align:center!important}</style></head><body>
 <h1>🏷️ A42 日常貼紙製作（40×30mm）</h1>
 <p>Chrome 列印目的地選 <b>A42</b>、紙張 40×30、邊界無、縮放 100%。</p><p>驅動／App 安裝：<a href="https://a42.labelife.cc/" target="_blank">官方下載頁</a></p><ul>
 <li><b>iOS</b>：App Store 搜尋 Labelife，下載後藍牙連接 A42</li>
@@ -75,7 +75,7 @@ function render(){
 }
 function printAll(){
  let imgs=items.flatMap(i=>Array(i.qty).fill(`<div class="p"><img src="${makePng(i.text,i.icon)}"></div>`)).join('');
- let w=window.open('','_blank');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><style>@page{size:40mm 30mm;margin:0}html,body{margin:0;padding:0}.p{width:40mm;height:30mm;page-break-after:always;overflow:hidden}.p:last-child{page-break-after:auto}img{width:40mm;height:30mm;display:block}</style></head><body>${imgs}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close();
+ let w=window.open('','_blank');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><style>@page{size:40mm 30mm;margin:0}html,body{margin:0;padding:0}.p{width:40mm;height:30mm;page-break-after:always;overflow:hidden}.p:last-child{page-break-after:auto}img{width:40mm;height:30mm;display:block}*{text-align:center!important}.row{justify-content:center!important}ul{list-style:none;padding:0}li{text-align:center!important}</style></head><body>${imgs}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close();
 }
 document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')addCustom()});
 let rec=JSON.parse(localStorage.a42_recent||'[]');document.getElementById('recent').innerHTML=rec.map(r=>`<button class="chip" onclick="add('${r.text.replace(/'/g,"")}',${r.qty})">${r.text}</button>`).join('');
