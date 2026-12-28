@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A42 日常貼紙製作</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+body{font-family:-apple-system,"PingFang TC",sans-serif;background:#f5f3ef;color:#2c2820;margin:0;padding:20px}
+h1{font-size:28px} .card{background:#fff;border:1px solid #ddd6c9;border-radius:16px;padding:18px;margin:14px 0}
+input,textarea,select{font-size:18px;padding:10px;border:1px solid #bbb;border-radius:10px} textarea{width:100%;box-sizing:border-box}
+button{font-size:17px;padding:11px 18px;border-radius:12px;border:2px solid #2c2820;background:#2c2820;color:#fff;cursor:pointer;margin:4px}
+button.ghost{background:#fff;color:#2c2820}.chip{background:#eef0e8;color:#2c2820;border-color:#c9cfc0}
+.emoji{font-size:26px;background:#fff;border-color:#ddd;padding:6px 10px}
+#preview{display:flex;flex-wrap:wrap;gap:10px}#preview img{width:40mm;height:30mm;border:1px dashed #bbb;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<h1>🏷️ A42 日常貼紙製作（40×30mm）</h1>
+<p>Chrome 列印目的地選 <b>A42</b>、紙張 40×30、邊界無、縮放 100%。</p>
+
+<div class="card"><h2>1. 臨時自訂文字</h2>
+<div class="row"><input id="text" placeholder="貼紙文字，如：雞胸肉 12/28" size="28">
+<label>數量 <input id="qty" type="number" value="1" min="1" max="200" style="width:80px"></label>
+<button onclick="addCustom()">加入</button></div>
+<div id="emojis"></div><div>最近使用：<span id="recent"></span></div><label><input type="checkbox" id="binarize" checked onchange="render()"> 黑白二值化預覽</label></div>
+
+<div class="card"><h2>2. 日常常用貼紙（點一下加入）</h2><div id="common"></div></div>
+
+<div class="card"><h2>3. Excel／大量文字匯入</h2>
+<p>Excel 第一欄文字、第二欄數量（可省略）；或下方每行一張貼紙，可用 Tab／逗號加數量。</p>
+<input type="file" id="file" accept=".xlsx,.xls,.csv">
+<textarea id="bulk" rows="6" placeholder="雞胸肉&#9;4&#10;火鍋肉片,2&#10;絞肉"></textarea>
+<button onclick="addBulk()">匯入文字</button></div>
+
+<div class="card"><h2>待印清單 <span id="count"></span></h2>
+<div id="list"></div>
+<button onclick="printAll()">🖨️ 直接列印至 A42</button>
+<button class="ghost" onclick="items=[];render()">清除</button>
+<h3>預覽</h3><div id="preview"></div></div>
+
+<script>
+let items=[]; // {text,qty}
+const common=['雞胸肉','火鍋肉片','絞肉','豬肉','牛肉','魚','蝦','雞蛋','牛奶','起司','蔬菜','水果','白飯','麵條','湯','醬料','冷凍','冷藏','已開封','待吃','便當','早餐','午餐','晚餐','藥','充電線','鑰匙','文件','待處理','已完成','小心輕放','易碎','勿壓','姓名','日期','保存期限'];
+const emojis=['🐔','🥩','🍲','🐷','🐮','🐟','🦐','🥚','🥛','🧀','🥦','🍎','🍚','🍜','🍲','🧂','❄️','🧊','📦','🍱','☀️','🌙','💊','🔌','🔑','📄','⏰','✅','⚠️','💥','❤️','⭐','🌸','🐶','🐱','🎁','🏠','✏️','📌','🔥'];
+common.forEach(t=>{let b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>add(t,1);document.getElementById('common').append(b)});
+emojis.forEach(e=>{let b=document.createElement('button');b.className='emoji';b.textContent=e;b.onclick=()=>{document.getElementById('text').value=e+' '+document.getElementById('text').value};document.getElementById('emojis').append(b)});
+function add(text,qty){text=String(text||'').trim();if(!text)return;items.push({text,qty:Math.max(1,parseInt(qty)||1)});let r=JSON.parse(localStorage.a42_recent||'[]');r=[{text,qty:items.at(-1).qty},...r.filter(x=>x.text!==text)].slice(0,5);localStorage.a42_recent=JSON.stringify(r);render()}
+function addCustom(){add(document.getElementById('text').value,document.getElementById('qty').value)}
+function addBulk(){document.getElementById('bulk').value.split(/\n/).forEach(l=>{let p=l.split(/[\t,，]/);add(p[0],p[1])})}
+document.getElementById('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let wb=XLSX.read(await f.arrayBuffer());let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});rows.forEach(r=>add(r[0],r[1]))};
+function makePng(text){
+ const c=document.createElement('canvas');c.width=320;c.height=240;let x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,320,240);x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';
+ let size=54; x.font='bold '+size+'px sans-serif';
+ while(x.measureText(text).width>280&&size>20){size-=4;x.font='bold '+size+'px sans-serif'}
+ // wrap by characters if still long
+ let lines=[],line='';for(let ch of text){if(x.measureText(line+ch).width>280&&line){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);
+ lines.slice(0,3).forEach((l,i)=>x.fillText(l,160,120+(i-(Math.min(lines.length,3)-1)/2)*(size+8)));
+ if(document.getElementById('binarize')?.checked){let d=x.getImageData(0,0,320,240);for(let i=0;i<d.data.length;i+=4){let v=(d.data[i]+d.data[i+1]+d.data[i+2])/3<160?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v} x.putImageData(d,0,0)}
+ return c.toDataURL('image/png');
+}
+function render(){
+ document.getElementById('count').textContent='共 '+items.reduce((s,i)=>s+i.qty,0)+' 張';
+ document.getElementById('list').innerHTML=items.map((i,idx)=>`<div>${i.text} × ${i.qty} <button class="ghost" onclick="items.splice(${idx},1);render()">刪</button></div>`).join('');
+ document.getElementById('preview').innerHTML=items.flatMap(i=>Array(i.qty).fill(`<img src="${makePng(i.text)}">`)).join('');
+}
+function printAll(){
+ let imgs=items.flatMap(i=>Array(i.qty).fill(`<div class="p"><img src="${makePng(i.text)}"></div>`)).join('');
+ let w=window.open('','_blank');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><style>@page{size:40mm 30mm;margin:0}html,body{margin:0;padding:0}.p{width:40mm;height:30mm;page-break-after:always;overflow:hidden}.p:last-child{page-break-after:auto}img{width:40mm;height:30mm;display:block}</style></head><body>${imgs}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close();
+}
+document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')addCustom()});
+let rec=JSON.parse(localStorage.a42_recent||'[]');document.getElementById('recent').innerHTML=rec.map(r=>`<button class="chip" onclick="add('${r.text.replace(/'/g,"")}',${r.qty})">${r.text}</button>`).join('');
+render();
+</script></body></html>
