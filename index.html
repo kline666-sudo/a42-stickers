@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A42 日常貼紙製作</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+TC:wght@700&family=Huninn&family=LXGW+WenKai+TC:wght@700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/xiaolai@6.0.0/index.css">
 <style>
 @font-face{font-family:'SweiToothpaste';src:url(https://cdn.jsdelivr.net/gh/max32002/swei-toothpaste@2.090/WebFont/CJK%20TC/SweiToothpasteCJKtc-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
@@ -46,6 +46,8 @@ details p,details li{color:var(--muted);line-height:1.7}
 <button type="button" class="fontbtn" data-font="swei" onclick="selectFont('swei')"><b style="font-family:'SweiToothpaste',sans-serif">貼紙</b><span>獅尾牙膏圓體</span></button>
 <button type="button" class="fontbtn" data-font="xiaolai" onclick="selectFont('xiaolai')"><b style="font-family:'Xiaolai',sans-serif">貼紙</b><span>小賴</span></button>
 <button type="button" class="fontbtn" data-font="serif" onclick="selectFont('serif')"><b style="font-family:'Noto Serif TC',serif;font-weight:700">貼紙</b><span>思源宋體</span></button>
+<button type="button" class="fontbtn" data-font="huninn" onclick="selectFont('huninn')"><b style="font-family:'Huninn',sans-serif">貼紙</b><span>jf open 粉圓</span></button>
+<button type="button" class="fontbtn" data-font="wenkai" onclick="selectFont('wenkai')"><b style="font-family:'LXGW WenKai TC',serif;font-weight:700">貼紙</b><span>霞鶩文楷</span></button>
 </div>
 <h3>日常圖案 16 張（點選後加文字一起印）</h3><div id="patterns" class="scrollrow"></div>
 <h3>高畫質圖案（Lucide）</h3><div id="icons" class="scrollrow"></div>
@@ -82,7 +84,7 @@ details p,details li{color:var(--muted);line-height:1.7}
 </div></div>
 <script>
 let items=[];let selectedIcon=''; // {text,qty}
-const FONT_FAMILIES={sans:'sans-serif',iansui:'"Iansui",sans-serif',swei:'"SweiToothpaste",sans-serif',xiaolai:'"Xiaolai",sans-serif',serif:'"Noto Serif TC",serif'};
+const FONT_FAMILIES={sans:'sans-serif',iansui:'"Iansui",sans-serif',swei:'"SweiToothpaste",sans-serif',xiaolai:'"Xiaolai",sans-serif',serif:'"Noto Serif TC",serif',huninn:'"Huninn",sans-serif',wenkai:'"LXGW WenKai TC",serif'};
 let selectedFont=FONT_FAMILIES[localStorage.a42_font]?localStorage.a42_font:'sans';
 async function loadSelectedFont(text){if(selectedFont==='sans')return;try{await document.fonts.load('700 40px '+FONT_FAMILIES[selectedFont],text||'貼紙')}catch(e){}}
 async function selectFont(f){selectedFont=f;localStorage.a42_font=f;document.querySelectorAll('.fontbtn').forEach(b=>b.classList.toggle('sel',b.dataset.font===f));await loadSelectedFont('貼紙'+items.map(i=>i.text).join(''));render()}
